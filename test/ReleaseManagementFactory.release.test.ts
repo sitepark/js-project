@@ -50,7 +50,7 @@ describe("ReleaseManagementFactory release()", () => {
     expect(exec.commandsMatching(/^git (add|tag -a|push)/)).toEqual([
       'git add package.json && git commit -m "ci(release): Release 1.2.0"',
       'git tag -a 1.2.0 -m "Release Version 1.2.0"',
-      'git add package.json && git commit -m "ci(release): Updating package.json set version to 1.3.0-SNAPSHOT"',
+      'git add package.json && git commit -m "ci(release): Updating package.json set version to 1.3.0-SNAPSHOT [skip ci]"',
       "git push -u origin main",
       "git push --tags",
     ]);

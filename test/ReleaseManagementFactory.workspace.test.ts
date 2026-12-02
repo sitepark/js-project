@@ -109,7 +109,7 @@ describe("ReleaseManagementFactory in a pnpm workspace", () => {
       expect(exec.commandsMatching(/^git (add|tag -a|push)/)).toEqual([
         `git add ${staged} && git commit -m "ci(release): Release 1.2.0"`,
         'git tag -a 1.2.0 -m "Release Version 1.2.0"',
-        `git add ${staged} && git commit -m "ci(release): Updating package.json set version to 1.3.0-SNAPSHOT"`,
+        `git add ${staged} && git commit -m "ci(release): Updating package.json set version to 1.3.0-SNAPSHOT [skip ci]"`,
         "git push -u origin main",
         "git push --tags",
       ]);
@@ -354,7 +354,7 @@ describe("ReleaseManagementFactory in a pnpm workspace with the real NodePublish
     const releaseCommit = `git add ${staged} && git commit -m "ci(release): Release 1.2.0"`;
     const publishCommand =
       "pnpm -r publish --ignore-scripts --no-git-checks --registry https://registry.example --tag latest";
-    const snapshotCommit = `git add ${staged} && git commit -m "ci(release): Updating package.json set version to 1.3.0-SNAPSHOT"`;
+    const snapshotCommit = `git add ${staged} && git commit -m "ci(release): Updating package.json set version to 1.3.0-SNAPSHOT [skip ci]"`;
     expect(version).toBe("1.2.0");
     expect(
       exec.commandsMatching(/^pnpm |^git (add|tag -a|push)|publish/),
@@ -553,7 +553,7 @@ describe("ReleaseManagementFactory in a single-package repo", () => {
     expect(exec.commandsMatching(/^git (add|tag -a|push)/)).toEqual([
       'git add package.json && git commit -m "ci(release): Release 1.2.0"',
       'git tag -a 1.2.0 -m "Release Version 1.2.0"',
-      'git add package.json && git commit -m "ci(release): Updating package.json set version to 1.3.0-SNAPSHOT"',
+      'git add package.json && git commit -m "ci(release): Updating package.json set version to 1.3.0-SNAPSHOT [skip ci]"',
       "git push -u origin main",
       "git push --tags",
     ]);

@@ -94,7 +94,7 @@ export class ReleaseManagement {
     this.git.commit(
       hotfixPaths,
       "ci(release)",
-      `Updating package.json set version to ${hotfixSnapshotVersion} [skip ci]`,
+      `Updating package.json set version to ${hotfixSnapshotVersion}`,
     );
     this.git.pushOrigin(hotfixBranch);
 
@@ -155,8 +155,7 @@ export class ReleaseManagement {
     this.git.commit(
       snapshotPaths,
       "ci(release)",
-      `Updating package.json set version to ${nextSnapshotVersion} [skip ci]`,
-      false,
+      `Updating package.json set version to ${nextSnapshotVersion}`,
     );
 
     this.git.pushOrigin(this.project.getBranch());
